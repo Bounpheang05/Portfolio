@@ -1,4 +1,3 @@
-import mypic from "../assets/mypic.png";
 import { Section } from "../components/ui/Section";
 
 const languages = [
@@ -14,24 +13,7 @@ export default function About() {
       eyebrow="02 — About"
       title="Software should be as beautiful as it is functional"
     >
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[300px_1fr] lg:gap-16">
-        <div className="mx-auto w-full max-w-75">
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-2 rounded-2xl bg-primary-500/15 blur-2xl"
-            />
-            <img
-              src={mypic}
-              alt="Portrait of Bounpheang Khampanyakhoun"
-              width={300}
-              height={360}
-              loading="lazy"
-              className="card-surface relative aspect-5/6 w-full rounded-2xl object-cover"
-            />
-          </div>
-        </div>
-
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="max-w-2xl">
           <div className="space-y-4 text-base leading-relaxed text-fg-muted sm:text-lg">
             <p>
@@ -48,8 +30,10 @@ export default function About() {
               pleasure to use.
             </p>
           </div>
+        </div>
 
-          <div className="mt-10">
+        <div className="max-w-2xl">
+          <div>
             <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle">
               Languages
             </h3>

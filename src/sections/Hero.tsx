@@ -1,3 +1,4 @@
+import mypic from "../assets/mypic.png";
 import { HiArrowDown, HiArrowUpRight } from "react-icons/hi2";
 import { Container } from "../components/ui/Container";
 import { Button } from "../components/ui/Button";
@@ -34,6 +35,13 @@ export default function Hero() {
               and Tailwind &mdash; where clean code meets considered design.
             </p>
 
+            <p className="mt-5 max-w-xl border-l-2 border-primary-500/60 pl-4 text-base leading-relaxed text-fg-muted sm:text-lg">
+              But my goal reaches beyond the web. I&apos;m growing into a{" "}
+              <span className="text-fg">software engineer</span> who applies
+              technology to make everyday life easier &mdash; and to create real
+              impact for my community and the world beyond it.
+            </p>
+
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Button as="a" href="#work" size="lg">
                 View my work
@@ -59,54 +67,21 @@ export default function Hero() {
             </dl>
           </Reveal>
 
-          {/* ---- Right: code signature (desktop only) ---- */}
-          <Reveal className="hidden lg:block">
+          {/* ---- Right: portrait ---- */}
+          <Reveal className="mx-auto w-full max-w-72 lg:max-w-none">
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-8 rounded-full bg-primary-500/10 blur-3xl"
+                className="absolute -inset-8 rounded-full bg-primary-500/15 blur-3xl"
               />
-              <figure className="card-surface relative overflow-hidden rounded-2xl">
-                <figcaption className="flex items-center gap-2 border-b border-border px-4 py-3">
-                  <span className="flex gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong" />
-                  </span>
-                  <span className="font-mono text-xs text-fg-subtle">developer.ts</span>
-                </figcaption>
-                <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed">
-                  <code>
-                    <span className="text-secondary-400">const</span>{" "}
-                    <span className="text-primary-300">bounpheang</span>{" "}
-                    <span className="text-fg-subtle">=</span>{" "}
-                    <span className="text-fg-subtle">{"{"}</span>
-                    {"\n"}
-                    {"  "}role<span className="text-fg-subtle">:</span>{" "}
-                    <span className="text-success">"Frontend&nbsp;Developer"</span>
-                    <span className="text-fg-subtle">,</span>
-                    {"\n"}
-                    {"  "}stack<span className="text-fg-subtle">:</span>{" "}
-                    <span className="text-fg-subtle">[</span>
-                    <span className="text-success">"React"</span>
-                    <span className="text-fg-subtle">,</span>{" "}
-                    <span className="text-success">"TypeScript"</span>
-                    <span className="text-fg-subtle">,</span>{" "}
-                    <span className="text-success">"Tailwind"</span>
-                    <span className="text-fg-subtle">],</span>
-                    {"\n"}
-                    {"  "}focus<span className="text-fg-subtle">:</span>{" "}
-                    <span className="text-success">"accessible,&nbsp;fast&nbsp;UI"</span>
-                    <span className="text-fg-subtle">,</span>
-                    {"\n"}
-                    {"  "}open<span className="text-fg-subtle">:</span>{" "}
-                    <span className="text-primary-300">true</span>
-                    <span className="text-fg-subtle">,</span>
-                    {"\n"}
-                    <span className="text-fg-subtle">{"}"}</span>
-                  </code>
-                </pre>
-              </figure>
+              <img
+                src={mypic}
+                alt="Portrait of Bounpheang Khampanyakhoun"
+                width={300}
+                height={360}
+                fetchPriority="high"
+                className="card-surface relative aspect-5/6 w-full rounded-2xl object-cover"
+              />
             </div>
           </Reveal>
         </div>
