@@ -28,8 +28,8 @@
   --color-danger: #c0392b;
 
   /* ---- Fonts ---- */
-  --font-sans: "Schibsted Grotesk", "Noto Sans Lao", ui-sans-serif, system-ui, sans-serif;
-  --font-lao: "Noto Sans Lao", "Schibsted Grotesk", sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", "Noto Sans Lao Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-lao: "Noto Sans Lao Variable", "Schibsted Grotesk Variable", sans-serif;
 
   /* ---- Type scale (classic 16 · 21 · 28 · 36 · 72+) ---- */
   --text-display: clamp(3.75rem, 1.6rem + 9vw, 7.5rem);
@@ -211,24 +211,28 @@
    ============================================================ */
 
 /* Faint blueprint grid that drifts diagonally, fading out down the page */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
+/* Two layers so the motion stays on the GPU:
+   .tech-grid holds the still fade-out mask; .tech-grid-lines slides
+   with transform (no repaint), one cell per loop so it never jumps. */
+.tech-grid {
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 35%, transparent 100%);
+}
+
+.tech-grid-lines {
+  position: absolute;
+  inset: -56px 0 0 -56px;
   --grid-line: color-mix(in oklab, var(--color-fg) 6%, transparent);
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 35%, transparent 100%);
+  will-change: transform;
   animation: grid-drift 24s linear infinite;
 }
 
 @keyframes grid-drift {
   to {
-    background-position: 56px 56px;
+    transform: translate3d(56px, 56px, 0);
   }
 }
 

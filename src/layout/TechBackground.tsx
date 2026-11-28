@@ -4,7 +4,10 @@ type Node = { x: number; y: number; vx: number; vy: number };
 
 const LINK_DIST = 140; // px: nodes closer than this get connected
 const POINTER_DIST = 190; // px: nodes reach toward the cursor within this
-const MAX_NODES = 80;
+const LINK_DIST_SQ = LINK_DIST * LINK_DIST;
+const POINTER_DIST_SQ = POINTER_DIST * POINTER_DIST;
+const MAX_NODES = 70;
+const MAX_DPR = 1.5; // sharper than 1x, far cheaper than 2-3x on phones
 
 /** "#3a4fd6" -> "58 79 214" (for rgb(... / alpha)) */
 function hexToRgb(hex: string) {
@@ -16,7 +19,7 @@ function hexToRgb(hex: string) {
 }
 
 /**
- * Fixed full-screen network of drifting nodes linked by faint lines,
+ * Fixed full-screen drifting grid + network of nodes linked by faint lines,
  * tinted with the theme accent. Pauses in hidden tabs; draws one still
  * frame under prefers-reduced-motion.
  */
@@ -35,6 +38,9 @@ export default function TechBackground() {
     let nodes: Node[] = [];
     let raf = 0;
     let rgb = "58 79 214";
+    // Phones: draw every other frame (~30fps). The drift is slow, so it looks the same.
+    const lowPower = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+    let frame = 0;
 
     const readColor = () => {
       rgb = hexToRgb(
@@ -43,7 +49,7 @@ export default function TechBackground() {
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = Math.round(w * dpr);
@@ -79,8 +85,11 @@ export default function TechBackground() {
 
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < LINK_DIST) {
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < LINK_DIST_SQ) {
+            const d = Math.sqrt(d2);
             ctx.strokeStyle = `rgb(${rgb} / ${(1 - d / LINK_DIST) * 0.22})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -89,8 +98,11 @@ export default function TechBackground() {
           }
         }
 
-        const dp = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-        if (dp < POINTER_DIST) {
+        const px = a.x - pointer.x;
+        const py = a.y - pointer.y;
+        const dp2 = px * px + py * py;
+        if (dp2 < POINTER_DIST_SQ) {
+          const dp = Math.sqrt(dp2);
           ctx.strokeStyle = `rgb(${rgb} / ${(1 - dp / POINTER_DIST) * 0.45})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -106,8 +118,12 @@ export default function TechBackground() {
     };
 
     const loop = () => {
-      step();
-      draw();
+      frame++;
+      if (!lowPower || frame % 2 === 0) {
+        step();
+        if (lowPower) step(); // keep the same drift speed at half the frames
+        draw();
+      }
       raf = requestAnimationFrame(loop);
     };
 
@@ -162,10 +178,18 @@ export default function TechBackground() {
   }, []);
 
   return (
-    <canvas
-      ref={ref}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
-    />
+    <>
+      <div
+        aria-hidden="true"
+        className="tech-grid pointer-events-none fixed inset-0 -z-20 overflow-hidden"
+      >
+        <div className="tech-grid-lines" />
+      </div>
+      <canvas
+        ref={ref}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+      />
+    </>
   );
 }
