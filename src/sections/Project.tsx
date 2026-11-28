@@ -1,30 +1,61 @@
+import { FaGithub } from "react-icons/fa";
+import { HiArrowUpRight } from "react-icons/hi2";
 import { projects } from "../data/projectData";
-import ProjectCard from "../components/ProjectCard";
+import { Section } from "../components/ui/Section";
+import { useLanguage } from "../i18n/context";
+import { Phrases } from "../i18n/Phrases";
 
-const Project = () => {
+export default function Project() {
+  const { t, lang } = useLanguage();
+  const w = t.work;
+
   return (
-    <section id="project" className="min-h-screen py-20 ">
-      <div className="max-w-7xl mx-auto px-6">
-        <header className="mb-12 text-center">
-          <h2 className="text-4xl font-bold text-primary-500 ">
-            Featured Work
-          </h2>
-          <p className="text-text-muted  mt-2 ">
-            A collection of things I've built <br />
-            Note: All Projects list here aren't complete yet just for
-            demonstration purposes <br />I will update more projects in the
-            future, so stay tuned!
-          </p>
-          <span></span>
-        </header>
-        <ul className="grid grid-cols-1 sm:grid-cols-2  lg:grid-cols-3 gap-8">
-          {projects.map((item) => (
-            <ProjectCard key={item.id} project={item} />
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-};
+    <Section id="work" title={w.title} lead={w.lead}>
+      <ul className="border-b border-line">
+        {projects.map((p) => (
+          <li
+            key={p.id}
+            className="grid gap-3 border-t border-line py-8 sm:grid-cols-[1fr_auto] sm:gap-x-10"
+          >
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 className="text-h3 leading-heading font-semibold tracking-heading text-fg">
+                  {p.title}
+                </h3>
+                <span className="text-base text-muted">{p.tag[lang]}</span>
+              </div>
+              <p className="mt-2 max-w-[60ch] text-lg text-muted"><Phrases text={p.desc[lang]} /></p>
+              <p className="mt-3 text-base text-muted">
+                <span className="sr-only">{w.builtWith} </span>
+                {p.tech.join(", ")}
+              </p>
+            </div>
 
-export default Project;
+            <div className="flex items-start gap-6 text-base font-medium sm:pt-1">
+              <a
+                href={p.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={w.demoLabel(p.title)}
+                className="inline-flex min-h-11 items-center gap-1.5 text-fg transition-colors hover:text-accent"
+              >
+                {w.demo}
+                <HiArrowUpRight className="h-5 w-5" aria-hidden="true" />
+              </a>
+              <a
+                href={p.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={w.codeLabel(p.title)}
+                className="inline-flex min-h-11 items-center gap-2 text-muted transition-colors hover:text-accent"
+              >
+                <FaGithub className="h-5 w-5" aria-hidden="true" />
+                {w.code}
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}

@@ -1,68 +1,175 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import logo from "../assets/logo.png";
-import { useState } from "react";
+import { HiBars3, HiOutlineMoon, HiOutlineSun, HiXMark } from "react-icons/hi2";
+import logoMark from "../assets/logo-mark.png";
+import { cn } from "../lib/cn";
+import { useActiveSection } from "../hooks/useActiveSection";
+import { useLanguage } from "../i18n/context";
+import type { Lang } from "../i18n/strings";
+import { useTheme } from "../theme/useTheme";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const SECTION_IDS = ["hero", "about", "services", "work", "contact"];
 
-  const NavLinks = [
-    { label: "Home", href: "#" },
-    { label: "About", href: "#about" },
-    { label: "Skill", href: "#skill" },
-    { label: "Project", href: "#project" },
-    { label: "Contact", href: "#contact" },
+const LANGS: { code: Lang; label: string }[] = [
+  { code: "lo", label: "ລາວ" },
+  { code: "en", label: "EN" },
+];
+
+const iconButton =
+  "inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line text-fg transition-colors hover:border-line-strong";
+
+export default function Navbar() {
+  const { t, lang, setLang } = useLanguage();
+  const { theme, toggle } = useTheme();
+  const active = useActiveSection(SECTION_IDS);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  const links = [
+    { id: "about", label: t.nav.about },
+    { id: "services", label: t.nav.services },
+    { id: "work", label: t.nav.work },
+    { id: "contact", label: t.nav.contact },
   ];
 
-  return (
-    <nav className="bg-[#020617] text-[#7e93b6] px-10 shadow-lg shadow-white/10 sticky top-0 z-50">
-      
-      <div className="flex justify-between items-center h-14">
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-        <Link to="/">
-          <img src={logo} width={120} height={120} alt="website logo" />
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const isDark = theme === "dark";
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-50 border-b transition-colors duration-300",
+        scrolled || open
+          ? "border-line bg-bg/90 backdrop-blur-md"
+          : "border-transparent"
+      )}
+    >
+      <nav
+        aria-label={t.nav.label}
+        className="mx-auto flex h-18 max-w-5xl items-center gap-3 px-5 sm:px-8"
+      >
+        <Link
+          to="/"
+          aria-label={t.nav.home}
+          className="mr-auto flex items-center gap-2.5 text-xl font-semibold tracking-tight text-fg"
+        >
+          <img
+            src={logoMark}
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0"
+          />
+          <span className="hidden sm:inline">Bounpheang</span>
         </Link>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-6">
-          {NavLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="hover:text-[#22D3EE] transition"
-            >
-              {link.label}
-            </a>
+        <ul className="hidden items-center gap-1 md:flex">
+          {links.map((l) => (
+            <li key={l.id}>
+              <a
+                href={`#${l.id}`}
+                aria-current={active === l.id ? "location" : undefined}
+                className={cn(
+                  "inline-flex h-11 items-center px-3 text-base font-medium transition-colors",
+                  active === l.id ? "text-accent" : "text-muted hover:text-fg"
+                )}
+              >
+                {l.label}
+              </a>
+            </li>
           ))}
+        </ul>
+
+        <div className="flex items-center gap-2 md:ml-3 md:border-l md:border-line md:pl-5">
+          <div
+            role="group"
+            aria-label={t.nav.language}
+            className="flex h-11 items-center rounded-lg border border-line p-1"
+          >
+            {LANGS.map(({ code, label }) => (
+              <button
+                key={code}
+                type="button"
+                lang={code}
+                aria-pressed={lang === code}
+                onClick={() => setLang(code)}
+                className={cn(
+                  "h-full min-w-11 cursor-pointer rounded-md px-2.5 text-sm font-semibold transition-colors",
+                  lang === code ? "bg-fg text-bg" : "text-muted hover:text-fg"
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={isDark ? t.nav.toLight : t.nav.toDark}
+            title={isDark ? t.nav.toLight : t.nav.toDark}
+            className={iconButton}
+          >
+            {isDark ? (
+              <HiOutlineSun className="h-6 w-6" aria-hidden="true" />
+            ) : (
+              <HiOutlineMoon className="h-6 w-6" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            className={cn(iconButton, "md:hidden")}
+          >
+            {open ? (
+              <HiXMark className="h-6 w-6" aria-hidden="true" />
+            ) : (
+              <HiBars3 className="h-6 w-6" aria-hidden="true" />
+            )}
+          </button>
         </div>
+      </nav>
 
-        {/* Mobile Button */}
-        <button
-          className="md:hidden text-2xl"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          ☰
-        </button>
-
+      <div id="mobile-nav" hidden={!open} className="border-t border-line md:hidden">
+        <ul className="mx-auto flex max-w-5xl flex-col px-5 py-3 sm:px-8">
+          {links.map((l) => (
+            <li key={l.id}>
+              <a
+                href={`#${l.id}`}
+                onClick={() => setOpen(false)}
+                aria-current={active === l.id ? "location" : undefined}
+                className={cn(
+                  "flex min-h-13 items-center text-lg font-medium transition-colors",
+                  active === l.id ? "text-accent" : "text-fg hover:text-accent"
+                )}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden px-4 pb-4 space-y-4">
-          {NavLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="block text-center hover:text-[#22D3EE] transition"
-              onClick={() => setIsOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      )}
-
-    </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

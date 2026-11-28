@@ -1,10 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="lo">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/src/assets/logo-mark.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my-portfolio</title>
+
+    <title>Bounpheang Khampanyakhoun — Frontend Developer</title>
+    <meta
+      name="description"
+      content="Frontend developer building fast, accessible, modern web applications with React, TypeScript and Tailwind CSS."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F5F6F8" />
+    <!-- Apply saved theme + language before first paint (no flash) -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") {
+            t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          root.dataset.theme = t;
+          root.lang = localStorage.getItem("lang") === "en" ? "en" : "lo";
+        } catch (e) {
+          root.dataset.theme = "light";
+        }
+      })();
+    </script>
+
+    <meta property="og:title" content="Bounpheang Khampanyakhoun — Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Frontend developer building fast, accessible, modern web applications."
+    />
+    <meta property="og:type" content="website" />
   </head>
   <body>
     <div id="root"></div>

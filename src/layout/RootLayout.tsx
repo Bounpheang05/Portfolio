@@ -1,19 +1,22 @@
-import Navbar from "./Navbar";
-
-import Footer from "./Footer";
 import { Outlet } from "react-router-dom";
+import Navbar from "./Navbar";
+import Footer from "./Footer";
+import TechBackground from "./TechBackground";
+import { useLanguage } from "../i18n/context";
 
-const Rootlayout = () => {
+export default function RootLayout() {
+  const { t } = useLanguage();
   return (
-    <div>
+    <>
+      <a href="#main" className="skip-link">
+        {t.skip}
+      </a>
+      <TechBackground />
       <Navbar />
-      <main>
+      <main id="main">
         <Outlet />
       </main>
-
       <Footer />
-    </div>
+    </>
   );
-};
-
-export default Rootlayout;
+}

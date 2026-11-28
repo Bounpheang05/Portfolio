@@ -1,21 +1,17 @@
-import About from "../sections/About";
-import Contact from "../sections/Contact";
 import Hero from "../sections/Hero";
+import About from "../sections/About";
+import Services from "../sections/Services";
 import Project from "../sections/Project";
-import Skill from "../sections/Skill";
+import Contact from "../sections/Contact";
 
-const Home = () => {
+export default function Home() {
   return (
-    <main>
+    <>
       <Hero />
       <About />
-
-      <Skill />
-
+      <Services />
       <Project />
       <Contact />
-    </main>
+    </>
   );
-};
-
-export default Home;
+}

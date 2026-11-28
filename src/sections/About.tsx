@@ -1,92 +1,66 @@
-import mypic from "../assets/mypic.png";
-const About = () => {
+import { Section } from "../components/ui/Section";
+import { Skills } from "../data/skillsData";
+import { useLanguage } from "../i18n/context";
+import { Phrases } from "../i18n/Phrases";
+
+export default function About() {
+  const { t, lang } = useLanguage();
+  const a = t.about;
+
   return (
-    // 1. Add responsive layout (flex-col on mobile, flex-row on larger screens)
-    // 2. Use bg-app-bg for consistent theme styling
-    <section
-      id="about"
-      className="min-h-screen bg-app-bg flex flex-col md:flex-row items-center justify-center gap-12 px-6 py-20"
-    >
-      {/* Image container */}
-      <div className="relative group">
-        {/* Add shadow or border styling to give the image depth */}
-        <div className="absolute -inset-1 bg-primary-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
-        <img
-          src={mypic}
-          alt="Bounpheang's portrait"
-          className="relative h-[390px] w-[350px] object-cover rounded-2xl shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]"
-        />
+    <Section id="about" title={a.title} lead={a.lead}>
+      <div className="max-w-[62ch] space-y-5 text-lg text-muted">
+        {a.bio.map((para) => (
+          <p key={para}>
+            <Phrases text={para} />
+          </p>
+        ))}
       </div>
 
-      {/* Text content container */}
-      <div className="max-w-2xl text-center md:text-left">
-        <h2 className="text-primary-500 text-5xl font-bold mb-6">About Me</h2>
-
-        <div className=" text-lg leading-relaxed space-y-4">
-          <p>
-            I am a developer who believes that software should be as beautiful
-            as it is functional. With a background in <span>UI/UX</span> and a
-            passion for frontend engineering, I bridge the gap between
-            imagination and reality.
-          </p>
-
-          <p>
-            Based in the digital ether, I spend my days exploring the latest in
-            <span className="text-primary-400"> React ecosystems</span>,
-            performance optimization, and architectural patterns. My goal is to
-            build products that are fast, accessible, and a joy to use.
-          </p>
-          {/* language ability section */}
-          <div className="space-y-4">
-            <p className="text-primary-500 text-lg font-bold">
-              Language ability
-            </p>
-
-            <div className="space-y-4">
-              <div>
-                <div className="flex items-center justify-between text-sm text-text-secondary mb-2">
-                  <span>Lao</span>
-                  <span>Native</span>
-                </div>
-                <div className="h-3 rounded-full bg-slate-800 overflow-hidden">
-                  <div className="h-full rounded-full bg-gradient-to-r from-primary-500 to-cyan-300 w-[90%] transition-all duration-700" />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between text-sm text-text-secondary mb-2">
-                  <span>Thai</span>
-                  <span>Fluent</span>
-                </div>
-                <div className="h-3 rounded-full bg-slate-800 overflow-hidden">
-                  <div className="h-full rounded-full bg-gradient-to-r from-primary-500 to-cyan-300 w-[80%] transition-all duration-700" />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between text-sm text-text-secondary mb-2">
-                  <span>English</span>
-                  <span>Upper intermediate</span>
-                </div>
-                <div className="h-3 rounded-full bg-slate-800 overflow-hidden">
-                  <div className="h-full rounded-full bg-gradient-to-r from-primary-500 to-cyan-300 w-[75%] transition-all duration-700" />
-                </div>
-              </div>
-            </div>
+      <dl className="mt-12 grid gap-x-10 border-b border-line sm:grid-cols-2">
+        {a.facts.map((f) => (
+          <div key={f.term} className="border-t border-line py-4">
+            <dt className="text-base text-muted">{f.term}</dt>
+            <dd className="mt-1 font-medium text-fg"><Phrases text={f.detail} /></dd>
           </div>
+        ))}
+      </dl>
+
+      <div className="mt-16 grid gap-12 sm:grid-cols-[1.6fr_1fr] sm:gap-10">
+        <div>
+          <h3 className="text-lg font-semibold text-fg">{a.stack}</h3>
+          <ul className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+            {Skills.map(({ id, Icon, name, text }) => (
+              <li key={id} className="flex gap-3 border-t border-line py-3.5">
+                <Icon
+                  aria-hidden="true"
+                  focusable="false"
+                  className="mt-0.5 h-6 w-6 shrink-0 text-accent"
+                />
+                <span>
+                  <span className="block font-medium text-fg">{name}</span>
+                  <span className="block text-base text-muted"><Phrases text={text[lang]} /></span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Optional small enhancement: Skill tags */}
-        {/* <div className="mt-8 flex flex-wrap gap-3 justify-center md:justify-start">
-          {['React', 'TypeScript', 'Tailwind', 'Next.js'].map((skill) => (
-            <span key={skill} className="px-3 py-1 bg-app-surface border border-app-border text-primary-400 text-sm rounded-full">
-              {skill}
-            </span>
-          ))}
-        </div> */}
+        <div>
+          <h3 className="text-lg font-semibold text-fg">{a.languages}</h3>
+          <dl className="mt-4">
+            {a.languageList.map((l) => (
+              <div
+                key={l.name}
+                className="flex items-baseline justify-between gap-4 border-t border-line py-3.5"
+              >
+                <dt className="font-medium text-fg">{l.name}</dt>
+                <dd className="text-base text-muted">{l.level}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
-    </section>
+    </Section>
   );
-};
-
-export default About;
+}

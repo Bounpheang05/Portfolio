@@ -1,40 +1,83 @@
+import portrait from "../assets/portrait.webp";
+import { Container } from "../components/ui/Container";
+import { Button } from "../components/ui/Button";
+import { Reveal } from "../components/ui/Reveal";
+import { useLanguage } from "../i18n/context";
+import { Phrases } from "../i18n/Phrases";
 
-const Hero = () => {
+export default function Hero() {
+  const { t } = useLanguage();
+
   return (
-    <section id="hero" className="min-h-screen bg-app-bg text-text-primary">
-      <div className="min-h-screen flex flex-col items-center justify-center px-6 py-20 transition-colors duration-300">
-        <div className="text-center max-w-3xl">
-          <h1 className="text-5xl md:text-7xl font-bold text-primary-500 leading-tight">
-            Hi, I'm <span className="text-white">Bounpheang</span>
+    <section
+      id="hero"
+      aria-labelledby="hero-heading"
+      className="overflow-x-clip"
+    >
+      <Container>
+        <Reveal
+          stagger
+          className="grid gap-x-12 pt-10 pb-(--space-section) sm:pt-16 lg:grid-cols-[1fr_auto] lg:pt-24"
+        >
+          <div className="relative mt-8 mb-20 ml-6 w-56 sm:w-64 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-8 lg:mr-8 lg:mb-0 lg:ml-0 lg:w-80 lg:self-start">
+            <div
+              aria-hidden="true"
+              className="portrait-glow absolute -inset-10 rounded-full"
+            />
+            <div
+              aria-hidden="true"
+              className="portrait-orbit absolute -inset-6 rounded-full"
+            />
+            <div
+              aria-hidden="true"
+              className="portrait-ring absolute -inset-2 rounded-full"
+            />
+            <img
+              src={portrait}
+              alt={t.hero.portraitAlt}
+              width={760}
+              height={760}
+              fetchPriority="high"
+              className="relative aspect-square w-full rounded-full border-4 border-bg object-cover"
+            />
+          </div>
+
+          <p
+            lang="lo"
+            title={t.hero.greetingTitle}
+            className="font-lao text-display leading-none font-semibold tracking-tight text-accent lg:col-start-1 lg:row-start-1"
+          >
+            ສະບາຍດີ
+          </p>
+
+          <h1
+            id="hero-heading"
+            className="mt-8 max-w-[30ch] text-lead leading-heading font-medium tracking-heading text-fg lg:col-start-1"
+          >
+            <Phrases text={t.hero.intro} />
           </h1>
 
-          <h2 className="text-2xl md:text-4xl text-text-secondary font-medium pt-4">
-            Frontend Developer
-          </h2>
-
-          <p className="pt-6 text-text-muted text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-            Crafting modern web applications with precision and clean code. I build immersive digital experiences that live at the intersection of design and technology.
+          <p className="mt-6 max-w-[60ch] text-lg text-muted lg:col-start-1">
+            <Phrases text={t.hero.mission} />
           </p>
-        </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
-          <a
-            href="#project"
-            className="inline-flex items-center justify-center rounded-2xl bg-primary-500 px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-primary-400 shadow-lg shadow-primary-600/20"
-          >
-            View Projects
-          </a>
-
-          <a
-            href="#contact"
-            className="inline-flex items-center justify-center rounded-2xl border border-app-border bg-transparent px-8 py-3 text-sm font-semibold text-text-primary transition-all duration-200 hover:bg-app-surface"
-          >
-            Contact Me
-          </a>
-        </div>
-      </div>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 lg:col-start-1">
+            <Button as="a" href="#contact" size="lg">
+              {t.hero.cta}
+            </Button>
+            <a href="#work" className="link text-lg font-medium text-fg">
+              {t.hero.seeWork}
+            </a>
+            <span className="flex items-center gap-2 text-base text-muted">
+              <span
+                aria-hidden="true"
+                className="h-2.5 w-2.5 rounded-full bg-success"
+              />
+              {t.hero.available}
+            </span>
+          </div>
+        </Reveal>
+      </Container>
     </section>
   );
-};
-
-export default Hero;
+}

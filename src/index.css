@@ -1,138 +1,321 @@
 @import "tailwindcss";
 
-/* ========================================
-DESIGN TOKENS (based on your logo)
-======================================== */
+/* ============================================================
+   DESIGN TOKENS — Paper + Indigo ink
+   Cool paper (from the portrait backdrop), indigo ink for text,
+   one indigo accent (from the logo). Theme is set by data-theme on
+   <html> (index.html picks the OS default; the navbar toggle overrides).
+   ============================================================ */
 
 @theme {
+  /* ---- Surfaces ---- */
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
 
-/* ===== COLORS ===== */
+  /* ---- Ink ---- */
+  --color-fg: #171b30;
+  --color-muted: #585e74;
+  --color-line: #dee1e8;
+  --color-line-strong: #c3c8d4;
 
---color-bg: #020617;
---color-surface: #0B1120;
---color-card: #111827;
+  /* ---- Accent ---- */
+  --color-accent: #3a4fd6;
+  --color-accent-strong: #2a3cb4;
+  --color-on-accent: #ffffff;
 
---color-primary-400: #22D3EE;
---color-primary-500: #38BDF8;
---color-primary-600: #3B82F6;
---color-primary-700: #2563EB;
+  /* ---- Feedback ---- */
+  --color-success: #1f7a52;
+  --color-danger: #c0392b;
 
---color-text-primary: #E2E8F0;
---color-text-secondary: #94A3B8;
---color-text-muted: #64748B;
+  /* ---- Fonts ---- */
+  --font-sans: "Schibsted Grotesk Variable", "Noto Sans Lao Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-lao: "Noto Sans Lao Variable", "Schibsted Grotesk Variable", sans-serif;
 
---color-border: #1E293B;
+  /* ---- Type scale (classic 16 · 21 · 28 · 36 · 72+) ---- */
+  --text-display: clamp(3.75rem, 1.6rem + 9vw, 7.5rem);
+  --text-lead: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
+  --text-h3: 1.5rem;
 
-/* ===== SPACING SYSTEM (8px scale) ===== */
+  /* ---- Heading rhythm (Lao script overrides below) ---- */
+  --leading-heading: 1.2;
+  --tracking-heading: -0.015em;
 
---space-xs: 4px;
---space-sm: 8px;
---space-md: 16px;
---space-lg: 24px;
---space-xl: 32px;
---space-2xl: 48px;
---space-3xl: 64px;
---space-4xl: 96px;
-
-/* ===== BORDER RADIUS ===== */
-
---radius-sm: 6px;
---radius-md: 10px;
---radius-lg: 14px;
---radius-xl: 20px;
-
+  /* ---- Rhythm ---- */
+  --space-section: clamp(4rem, 2.75rem + 5vw, 7rem);
 }
 
-/* ========================================
-BASE STYLES (global website style)
-======================================== */
+/* ============================================================
+   BASE
+   ============================================================ */
 
 @layer base {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-bg: #0f1221;
+    --color-surface: #161a2d;
+    --color-fg: #e6e8f1;
+    --color-muted: #9ba1b8;
+    --color-line: #262b42;
+    --color-line-strong: #3a4060;
+    --color-accent: #93a0ff;
+    --color-accent-strong: #b3bcff;
+    --color-on-accent: #0f1221;
+    --color-success: #5fd39b;
+    --color-danger: #ff8a7a;
+  }
 
-body {
-@apply bg-[#020617] text-[--color-text-primary] antialiased;
-font-family: "Inter", sans-serif;
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  /* Lao vowels and tone marks stack above/below — give them room */
+  html:lang(lo) {
+    --leading-heading: 1.55;
+    --tracking-heading: 0;
+  }
+
+  /* Break Lao only at the spaces between phrases, never mid-word
+     (browser Lao word segmentation splits words like ຄອມພິວ|ເຕີ). */
+  html:lang(lo) body {
+    line-height: 1.8;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 106.25%; /* 17px */
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 112.5%; /* 18px */
+    }
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Anchors clear the sticky header (h-18) */
+  :target {
+    scroll-margin-top: 5rem;
+  }
 }
 
-h1,h2,h3,h4,h5,h6 {
-font-family: "Space Grotesk", sans-serif;
-}
-
-h1 {
-@apply text-3xl font-bold;
-}
-
-/* h2 {
-@apply text-2xl font-semibold;
-} */
-
-h3 {
-@apply text-xl font-semibold;
-}
-
-p {
-@apply text-base leading-relaxed text-text-secondary;
-}
-
-}
-
-/* ========================================
-REUSABLE COMPONENT CLASSES
-======================================== */
-
-@layer components {
-
-/* Page container */
-
-.container-page {
-@apply max-w-6xl mx-auto px-6;
-}
-
-/* Section spacing */
-
-.section {
-@apply py-20;
-}
-
-/* Card */
-
-.card {
-@apply bg-[#111827] border border-slate-800 rounded-xl p-6 transition;
-}
-
-.card:hover {
-@apply border-cyan-400;
-}
-
-/* Primary Button */
-
-.btn-primary {
-@apply px-6 py-3 rounded-lg text-white font-medium
-bg-gradient-to-r from-cyan-400 to-blue-500
-transition duration-300 hover:scale-105;
-}
-
-/* Secondary Button */
-
-.btn-outline {
-@apply px-6 py-3 rounded-lg border border-slate-700
-text-slate-200 transition hover:border-cyan-400;
-}
-
-}
-
-/* ========================================
-UTILITIES
-======================================== */
+/* ============================================================
+   UTILITIES
+   ============================================================ */
 
 @layer utilities {
+  /* Text link: quiet underline that firms up on hover */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--color-line-strong);
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
 
-/* Glow effect matching logo */
+  .link:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
 
-.glow {
-box-shadow: 0 0 25px rgba(34,211,238,0.25);
+  /* Hero load sequence — the page's one orchestrated motion */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-stagger.is-visible > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0s; }
+  .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 0.12s; }
+  .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 0.24s; }
+  .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.36s; }
+  .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.48s; }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    border-radius: 6px;
+    background: var(--color-accent);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-on-accent);
+    transition: top 0.15s ease;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
 }
-html {
-  scroll-behavior: smooth;
+
+/* ============================================================
+   MOTION — tech grid backdrop + hero portrait orbit
+   ============================================================ */
+
+/* Faint blueprint grid that drifts diagonally, fading out down the page */
+/* Two layers so the motion stays on the GPU:
+   .tech-grid holds the still fade-out mask; .tech-grid-lines slides
+   with transform (no repaint), one cell per loop so it never jumps. */
+.tech-grid {
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 35%, transparent 100%);
 }
+
+.tech-grid-lines {
+  position: absolute;
+  inset: -56px 0 0 -56px;
+  --grid-line: color-mix(in oklab, var(--color-fg) 6%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  will-change: transform;
+  animation: grid-drift 24s linear infinite;
+}
+
+@keyframes grid-drift {
+  to {
+    transform: translate3d(56px, 56px, 0);
+  }
+}
+
+/* Rotating light ring hugging the photo */
+.portrait-ring {
+  background: conic-gradient(
+    from 0deg,
+    var(--color-accent),
+    transparent 30%,
+    transparent 50%,
+    var(--color-accent) 70%,
+    transparent 90%
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+  animation: orbit-spin 6s linear infinite;
+}
+
+/* Dashed orbit with a glowing satellite dot */
+.portrait-orbit {
+  border: 1px dashed var(--color-line-strong);
+  animation: orbit-spin 30s linear infinite reverse;
+}
+
+.portrait-orbit::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 14px 2px var(--color-accent);
+}
+
+/* Soft breathing glow */
+.portrait-glow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--color-accent) 35%, transparent),
+    transparent
+  );
+  animation: portrait-breathe 4s ease-in-out infinite alternate;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portrait-breathe {
+  from {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
