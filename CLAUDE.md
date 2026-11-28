@@ -54,6 +54,11 @@ Hand-rolled, no component library. Compose these instead of repeating utility so
 
 `src/data/*.ts` export typed arrays (`projects`, `Skills`) with interfaces in `src/types/`. `projectData.ts` `image` paths point at `/images/projectN.png` which **do not exist in `public/`**; the minimal Work list doesn't render thumbnails, so `image` is currently unused. `demo`/`github` URLs are still placeholders.
 
+## Deployment
+
+- **GitHub Pages** (`.github/workflows/deploy-pages.yml`): every push to `main` builds with `GITHUB_PAGES=true` and publishes to https://bounpheang05.github.io/Portfolio/. That env var sets Vite `base` to `/Portfolio/` (`vite.config.ts`), and the router's `basename` follows `import.meta.env.BASE_URL`. Reference public assets through imports or `import.meta.env.BASE_URL` — a hardcoded `/foo.png` breaks on Pages.
+- Without `GITHUB_PAGES`, the base is `/` (local dev, Vercel).
+
 ## Conventions
 
 - Section components are default exports named after the file; `Project.tsx` renders the section with `id="work"`.
