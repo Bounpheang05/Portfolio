@@ -5,19 +5,17 @@ type Variant = "primary" | "outline" | "ghost";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-55 focus-visible:outline-2";
+  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-55";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-primary-500 text-[#04121d] hover:bg-primary-400 shadow-[0_8px_30px_-10px_rgb(56_189_248/0.5)]",
-  outline:
-    "border border-border-strong text-fg hover:border-primary-400/60 hover:bg-elevated",
-  ghost: "text-fg-muted hover:text-fg hover:bg-elevated",
+  primary: "bg-accent text-on-accent hover:bg-accent-strong",
+  outline: "border border-line-strong text-fg hover:border-fg",
+  ghost: "text-muted hover:text-fg",
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-sm",
-  lg: "h-12 px-7 text-sm",
+  md: "h-11 px-5 text-base",
+  lg: "h-13 px-7 text-lg",
 };
 
 type ButtonProps<T extends ElementType> = {

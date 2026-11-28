@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="lo">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/src/assets/logo.png" />
+    <link rel="icon" type="image/png" href="/src/assets/logo-mark.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Bounpheang Khampanyakhoun — Frontend Developer</title>
@@ -10,8 +10,24 @@
       name="description"
       content="Frontend developer building fast, accessible, modern web applications with React, TypeScript and Tailwind CSS."
     />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#060A13" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F5F6F8" />
+    <!-- Apply saved theme + language before first paint (no flash) -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") {
+            t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          root.dataset.theme = t;
+          root.lang = localStorage.getItem("lang") === "en" ? "en" : "lo";
+        } catch (e) {
+          root.dataset.theme = "light";
+        }
+      })();
+    </script>
 
     <meta property="og:title" content="Bounpheang Khampanyakhoun — Frontend Developer" />
     <meta
@@ -23,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>

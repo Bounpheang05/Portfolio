@@ -1,90 +1,82 @@
-import mypic from "../assets/mypic.png";
-import { HiArrowDown, HiArrowUpRight } from "react-icons/hi2";
+import portrait from "../assets/portrait.webp";
 import { Container } from "../components/ui/Container";
 import { Button } from "../components/ui/Button";
 import { Reveal } from "../components/ui/Reveal";
+import { useLanguage } from "../i18n/context";
+import { Phrases } from "../i18n/Phrases";
 
 export default function Hero() {
+  const { t } = useLanguage();
+
   return (
-    <section id="hero" className="relative">
+    <section
+      id="hero"
+      aria-labelledby="hero-heading"
+      className="overflow-x-clip"
+    >
       <Container>
-        <div className="grid items-center gap-12 pt-12 pb-24 sm:pt-16 sm:pb-28 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14">
-          {/* ---- Left: intro ---- */}
-          <Reveal stagger className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-fg-muted">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-              </span>
-              Available for work
-            </p>
+        <Reveal
+          stagger
+          className="grid gap-x-12 pt-10 pb-(--space-section) sm:pt-16 lg:grid-cols-[1fr_auto] lg:pt-24"
+        >
+          <div className="relative mt-8 mb-20 ml-6 w-56 sm:w-64 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mt-8 lg:mr-8 lg:mb-0 lg:ml-0 lg:w-80 lg:self-start">
+            <div
+              aria-hidden="true"
+              className="portrait-glow absolute -inset-10 rounded-full"
+            />
+            <div
+              aria-hidden="true"
+              className="portrait-orbit absolute -inset-6 rounded-full"
+            />
+            <div
+              aria-hidden="true"
+              className="portrait-ring absolute -inset-2 rounded-full"
+            />
+            <img
+              src={portrait}
+              alt={t.hero.portraitAlt}
+              width={760}
+              height={760}
+              fetchPriority="high"
+              className="relative aspect-square w-full rounded-full border-4 border-bg object-cover"
+            />
+          </div>
 
-            <h1 className="mt-6">
-              <span className="block font-mono text-sm font-medium uppercase tracking-[0.28em] text-primary-300">
-                Frontend Developer
-              </span>
-              <span className="mt-3 block text-display font-bold leading-[0.95] tracking-[-0.025em] [hyphens:none]">
-                Bounpheang
-                <br />
-                <span className="text-gradient">Khampanyakhoun</span>
-              </span>
-            </h1>
+          <p
+            lang="lo"
+            title={t.hero.greetingTitle}
+            className="font-lao text-display leading-none font-semibold tracking-tight text-accent lg:col-start-1 lg:row-start-1"
+          >
+            ສະບາຍດີ
+          </p>
 
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-fg-muted sm:text-xl">
-              I build fast, accessible web applications with React, TypeScript
-              and Tailwind &mdash; where clean code meets considered design.
-            </p>
+          <h1
+            id="hero-heading"
+            className="mt-8 max-w-[30ch] text-lead leading-heading font-medium tracking-heading text-fg lg:col-start-1"
+          >
+            <Phrases text={t.hero.intro} />
+          </h1>
 
-            <p className="mt-5 max-w-xl border-l-2 border-primary-500/60 pl-4 text-base leading-relaxed text-fg-muted sm:text-lg">
-              But my goal reaches beyond the web. I&apos;m growing into a{" "}
-              <span className="text-fg">software engineer</span> who applies
-              technology to make everyday life easier &mdash; and to create real
-              impact for my community and the world beyond it.
-            </p>
+          <p className="mt-6 max-w-[60ch] text-lg text-muted lg:col-start-1">
+            <Phrases text={t.hero.mission} />
+          </p>
 
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Button as="a" href="#work" size="lg">
-                View my work
-                <HiArrowDown className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button as="a" href="#contact" variant="outline" size="lg">
-                Get in touch
-                <HiArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            </div>
-
-            <dl className="mt-14 grid max-w-md grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border font-mono text-sm sm:grid-cols-3">
-              {[
-                { label: "Focus", value: "Frontend / UI" },
-                { label: "Stack", value: "React · TS" },
-                { label: "Based in", value: "Laos" },
-              ].map((item) => (
-                <div key={item.label} className="bg-surface px-4 py-3">
-                  <dt className="text-xs text-fg-subtle">{item.label}</dt>
-                  <dd className="mt-1 text-fg">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-
-          {/* ---- Right: portrait ---- */}
-          <Reveal className="mx-auto w-full max-w-72 lg:max-w-none">
-            <div className="relative">
-              <div
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 lg:col-start-1">
+            <Button as="a" href="#contact" size="lg">
+              {t.hero.cta}
+            </Button>
+            <a href="#work" className="link text-lg font-medium text-fg">
+              {t.hero.seeWork}
+            </a>
+            <span className="flex items-center gap-2 text-base text-muted">
+              <span
                 aria-hidden="true"
-                className="absolute -inset-8 rounded-full bg-primary-500/15 blur-3xl"
+                className="h-2.5 w-2.5 rounded-full bg-success"
               />
-              <img
-                src={mypic}
-                alt="Portrait of Bounpheang Khampanyakhoun"
-                width={300}
-                height={360}
-                fetchPriority="high"
-                className="card-surface relative aspect-5/6 w-full rounded-2xl object-cover"
-              />
-            </div>
-          </Reveal>
-        </div>
+              {t.hero.available}
+            </span>
+          </div>
+        </Reveal>
       </Container>
     </section>
   );

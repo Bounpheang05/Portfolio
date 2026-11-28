@@ -22,30 +22,37 @@ There is **no test runner** configured. `npm run build` is the gate: it runs `ts
 
 ## Architecture
 
-Single-page app. `main.tsx` → `RouterProvider` → one route: `RootLayout` (skip link, `Navbar`, `<main>`, `Footer`) wrapping `Home`, which stacks five section components in order: **Hero → Project → About → Skill → Contact**. `App.tsx` is an unused stub — `main.tsx` mounts the router directly.
+Single-page app. `main.tsx` → `RouterProvider` → one route: `RootLayout` (skip link, `Navbar`, `<main>`, `Footer`) wrapping `Home`, which stacks four section components in order: **Hero → About → Services → Project (`#work`) → Contact**. Stack and Languages live inside About. `App.tsx` is an unused stub — `main.tsx` mounts the router directly.
+
+### Language + theme
+
+- **i18n (Lao default, English)**: all UI copy lives in `src/i18n/strings.ts` (`lo` is typed against `en`, so a missing key fails the build). Components read it via `useLanguage()` from `src/i18n/context.ts` → `{ lang, setLang, t }`; `LanguageProvider` (wrapped in `main.tsx`) persists the choice in `localStorage["lang"]` and syncs `<html lang>` + `document.title`. Per-item data copy (project `tag`/`desc`, skill `text`) is `Localized` (`{ lo, en }`) and is read as `field[lang]`. Contact form errors are stored as keys (`ContactErrorKey`), not strings, so they re-translate live. Never hardcode visible English in a component.
+- **Theme**: `<html data-theme="light|dark">`. An inline script in `index.html` sets it (plus `lang`) before first paint from `localStorage` or the OS preference; `useTheme()` (`src/theme/useTheme.ts`) toggles it and saves only explicit choices. Dark tokens live under `:root[data-theme="dark"]` in `index.css` — components never use `dark:` variants.
+- Lao line breaking: Chrome's Lao dictionary splits loanwords mid-word and ignores `word-break: keep-all`. Render translated prose through `<Phrases text={...} />` (`src/i18n/Phrases.tsx`), which in Lao keeps each space-separated phrase unbroken. `Section`'s `lead` already does this.
+- Lao script needs taller lines: headings use `leading-heading` / `tracking-heading`, which `html:lang(lo)` loosens. Use those on any new heading.
 
 ### Design system is CSS-first
 
-`src/index.css` is the source of truth: the `@theme` block defines the full token set (OLED surface ramp, cyan/violet brand, fluid `clamp()` type scale `--text-display`/`--text-h2`, `--space-section` rhythm, radius, three font families). `@layer base` sets global focus rings, `:target` scroll offset, and a fixed radial backdrop via `body::before`. `@layer utilities` defines `.text-gradient`, `.card-surface`, `.skip-link`, and the **`.reveal` / `.reveal-stagger`** classes (opacity+translate that clear when `.is-visible` is added; stagger cascades direct children via `:nth-child` transition-delays). A `prefers-reduced-motion` block neutralizes all of it.
+`src/index.css` is the source of truth. Minimal "paper + indigo ink" direction: the `@theme` block defines the light tokens (root font-size is 17px mobile / 18px ≥sm, so all rem sizes scale) (`bg`, `surface`, `fg`, `muted`, `line`, `line-strong`, `accent`, `accent-strong`, `on-accent`, `success`, `danger`), the type scale (`--text-display` for the Lao greeting, `--text-lead`, `--text-h3`), `--space-section`, and two fonts (`--font-sans` Schibsted Grotesk, `--font-lao` Noto Sans Lao — loaded in `index.html`). `@layer base` redefines the same color vars under `:root[data-theme="dark"]`. `@layer utilities` defines `.link` (quiet underline text link), `.skip-link`, and **`.reveal` / `.reveal-stagger`**. Motion: the hero load sequence (`.reveal-stagger`), the hero portrait's orbit/ring/glow (`.portrait-*`), a drifting grid on `body::before`, and `layout/TechBackground.tsx` — a fixed canvas node network tinted from `--color-accent` (re-reads it on `data-theme` change, pauses in hidden tabs, draws one still frame under reduced motion). Don't add scroll reveals to sections. A `prefers-reduced-motion` block neutralizes it.
 
 ### UI primitives (`src/components/ui/`)
 
 Hand-rolled, no component library. Compose these instead of repeating utility soup:
 
-- **`Section`** — the section wrapper. Takes `id`, optional `eyebrow`/`title`/`description`, applies `Container` + vertical rhythm + scroll-reveal to the whole block. Every page section uses it.
+- **`Section`** — the section wrapper (all sections except Hero). Takes `id`, `title` (short name, rendered as the `h2` in a left column that is sticky on `lg`) and optional `lead` (large opening statement), plus a top hairline and vertical rhythm.
 - **`Button`** — polymorphic (`as="a"` for links), `variant` (`primary`/`outline`/`ghost`) × `size`.
 - **`Field` / `FieldLabel` / `FieldError` / `Input` / `Textarea`** — shadcn-style form composition (label associated via `htmlFor`/`id`, error linked with `aria-describedby` + `role="alert"`). `Input`/`Textarea` take an `invalid` prop for error styling.
-- **`Container`**, **`Tag`**, **`Reveal`** (standalone reveal wrapper; `stagger` prop for child cascade).
+- **`Container`** (`max-w-5xl`), **`Reveal`** (standalone reveal wrapper; `stagger` prop for child cascade).
 - `src/lib/cn.ts` — `cn()` class joiner (filter + join, no dependency).
 
 ### Hooks (`src/hooks/`)
 
-- **`useReveal`** — powers `Section`/`Reveal`. Returns `{ ref, visible }`. Checks if the element is already on screen at mount, else uses an `IntersectionObserver` (fires slightly before full view), plus a 2.5s safety timeout so content is never left hidden. Respects `prefers-reduced-motion` (starts visible, no observer). When adding reveal to new content, go through `Section`/`Reveal` — do not hand-roll a fourth copy.
-- **`useActiveSection`** — observes section ids, returns the one in view; `Navbar` uses it to highlight the current link. Nav hrefs (`#hero`, `#work`, `#about`, `#stack`, `#contact`) must match the section `id`s.
+- **`useReveal`** — powers `Reveal` (used by Hero). Returns `{ ref, visible }`. Checks if the element is already on screen at mount, else uses an `IntersectionObserver` (fires slightly before full view), plus a 2.5s safety timeout so content is never left hidden. Respects `prefers-reduced-motion` (starts visible, no observer). When adding reveal to new content, go through `Reveal` — do not hand-roll another copy.
+- **`useActiveSection`** — observes section ids, returns the one in view; `Navbar` uses it to highlight the current link. Nav hrefs (`#about`, `#services`, `#work`, `#contact`; `#hero` is observed too; links collapse into a menu below `md`) must match the section `id`s.
 
 ### Data
 
-`src/data/*.ts` export typed arrays (`projects`, `Skills`) with interfaces in `src/types/`. `projectData.ts` `image` paths point at `/images/projectN.png` which **do not exist in `public/`** — `ProjectCard` handles the 404 with an `onError` fallback (branded gradient + project initial). Add real files to `public/images/` to replace the placeholders.
+`src/data/*.ts` export typed arrays (`projects`, `Skills`) with interfaces in `src/types/`. `projectData.ts` `image` paths point at `/images/projectN.png` which **do not exist in `public/`**; the minimal Work list doesn't render thumbnails, so `image` is currently unused. `demo`/`github` URLs are still placeholders.
 
 ## Conventions
 

@@ -1,44 +1,33 @@
-import { FaGithub } from "react-icons/fa";
-import { SiGmail, SiWhatsapp } from "react-icons/si";
 import { Container } from "../components/ui/Container";
-
-const socials = [
-  { label: "GitHub", href: "https://github.com/Bounpheang05", Icon: FaGithub, external: true },
-  { label: "Email", href: "mailto:bounpheang088@gmail.com", Icon: SiGmail, external: false },
-  { label: "WhatsApp", href: "https://wa.me/8562092942017", Icon: SiWhatsapp, external: true },
-];
+import { useLanguage } from "../i18n/context";
 
 export default function Footer() {
-  return (
-    <footer className="border-t border-border">
-      <Container>
-        <div className="flex flex-col items-center gap-6 py-14 text-center sm:flex-row sm:justify-between sm:text-left">
-          <div>
-            <p className="font-display font-semibold">Bounpheang Khampanyakhoun</p>
-            <p className="mt-1 text-sm text-fg-subtle">
-              Frontend developer &middot; open to work
-            </p>
-          </div>
+  const { t } = useLanguage();
+  const socials = [
+    { label: "GitHub", href: "https://github.com/Bounpheang05", external: true },
+    { label: t.footer.email, href: "mailto:bounpheang088@gmail.com", external: false },
+    { label: "WhatsApp", href: "https://wa.me/8562092942017", external: true },
+  ];
 
-          <ul className="flex gap-5">
-            {socials.map(({ label, href, Icon, external }) => (
-              <li key={label}>
+  return (
+    <footer>
+      <Container>
+        <div className="flex flex-col gap-4 border-t border-line py-10 text-base text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {new Date().getFullYear()} Bounpheang Khampanyakhoun</p>
+          <ul className="flex gap-6">
+            {socials.map(({ label, href, external }) => (
+              <li key={href}>
                 <a
                   href={href}
-                  aria-label={label}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-elevated hover:text-primary-300"
+                  className="link inline-flex min-h-11 items-center"
                 >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  {label}
                 </a>
               </li>
             ))}
           </ul>
         </div>
-
-        <p className="pb-10 text-center text-xs text-fg-subtle sm:text-left">
-          &copy; {new Date().getFullYear()} &mdash; Built with React, TypeScript &amp; Tailwind.
-        </p>
       </Container>
     </footer>
   );

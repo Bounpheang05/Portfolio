@@ -1,16 +1,16 @@
 import Hero from "../sections/Hero";
-import Project from "../sections/Project";
 import About from "../sections/About";
-import Skill from "../sections/Skill";
+import Services from "../sections/Services";
+import Project from "../sections/Project";
 import Contact from "../sections/Contact";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Project />
       <About />
-      <Skill />
+      <Services />
+      <Project />
       <Contact />
     </>
   );

@@ -3,8 +3,11 @@ export const projects: Project[] = [
   {
     id: 1,
     title: "E-commerce Dashboard",
-    tag: "Web App",
-    desc: "Admin dashboard for managing products, orders, and customers with real-time analytics.",
+    tag: { en: "Web App", lo: "ເວັບແອັບ" },
+    desc: {
+      en: "Admin dashboard for managing products, orders, and customers with real-time analytics.",
+      lo: "ແດຊບອດສຳລັບຈັດການສິນຄ້າ, ຄຳສັ່ງຊື້ ແລະ ລູກຄ້າ ພ້ອມການວິເຄາະຂໍ້ມູນແບບ real-time.",
+    },
     tech: ["React", "Tailwind", "Chart.js", "Node.js"],
     image: "/images/project1.png",
     demo: "https://demo-ecommerce-dashboard.com",
@@ -13,8 +16,11 @@ export const projects: Project[] = [
   {
     id: 2,
     title: "AI Chat Assistant",
-    tag: "AI / ML",
-    desc: "Conversational AI app with context memory, markdown rendering, and multi-model support.",
+    tag: { en: "AI / ML", lo: "AI / ML" },
+    desc: {
+      en: "Conversational AI app with context memory, markdown rendering, and multi-model support.",
+      lo: "ແອັບແຊັດ AI ທີ່ຈື່ບໍລິບົດການສົນທະນາ, ສະແດງຜົນ markdown ແລະ ຮອງຮັບຫຼາຍໂມເດລ.",
+    },
     tech: ["Next.js", "TypeScript", "OpenAI API", "Prisma"],
     image: "/images/project2.png",
     demo: "https://demo-ai-chat.com",
@@ -23,8 +29,11 @@ export const projects: Project[] = [
   {
     id: 3,
     title: "Task Flow",
-    tag: "Productivity",
-    desc: "Kanban-style project manager with drag-and-drop, team collaboration, and deadline tracking.",
+    tag: { en: "Productivity", lo: "ເພີ່ມປະສິດທິພາບການເຮັດວຽກ" },
+    desc: {
+      en: "Kanban-style project manager with drag-and-drop, team collaboration, and deadline tracking.",
+      lo: "ລະບົບຈັດການໂປຣເຈັກແບບ Kanban ລາກ-ວາງໄດ້, ເຮັດວຽກຮ່ວມກັນເປັນທີມ ແລະ ຕິດຕາມກຳນົດສົ່ງ.",
+    },
     tech: ["Vue.js", "Pinia", "Firebase", "SCSS"],
     image: "/images/project3.png",
     demo: "https://demo-taskflow.com",
@@ -33,8 +42,11 @@ export const projects: Project[] = [
   {
     id: 4,
     title: "Crypto Tracker",
-    tag: "Finance",
-    desc: "Real-time cryptocurrency portfolio tracker with price alerts and historical chart analysis.",
+    tag: { en: "Finance", lo: "ການເງິນ" },
+    desc: {
+      en: "Real-time cryptocurrency portfolio tracker with price alerts and historical chart analysis.",
+      lo: "ຕິດຕາມພອດຄຣິບໂຕແບບ real-time ພ້ອມແຈ້ງເຕືອນລາຄາ ແລະ ກຣາຟປະຫວັດລາຄາ.",
+    },
     tech: ["React", "Redux", "CoinGecko API", "Recharts"],
     image: "/images/project4.png",
     demo: "https://demo-crypto-tracker.com",
@@ -43,8 +55,11 @@ export const projects: Project[] = [
   {
     id: 5,
     title: "DevBlog CMS",
-    tag: "Full Stack",
-    desc: "Headless CMS for developers with MDX support, syntax highlighting, and SEO optimization.",
+    tag: { en: "Full Stack", lo: "Full Stack" },
+    desc: {
+      en: "Headless CMS for developers with MDX support, syntax highlighting, and SEO optimization.",
+      lo: "Headless CMS ສຳລັບນັກພັດທະນາ ຮອງຮັບ MDX, syntax highlighting ແລະ SEO.",
+    },
     tech: ["Next.js", "MDX", "PostgreSQL", "Vercel"],
     image: "/images/project5.png",
     demo: "https://demo-devblog.com",
@@ -53,8 +68,11 @@ export const projects: Project[] = [
   {
     id: 6,
     title: "FitTrack Mobile",
-    tag: "Mobile App",
-    desc: "Workout logging app with progress charts, custom routines, and nutrition macro tracking.",
+    tag: { en: "Mobile App", lo: "ແອັບມືຖື" },
+    desc: {
+      en: "Workout logging app with progress charts, custom routines, and nutrition macro tracking.",
+      lo: "ແອັບບັນທຶກການອອກກຳລັງກາຍ ພ້ອມກຣາຟຄວາມຄືບໜ້າ, ຕາຕະລາງຝຶກແບບກຳນົດເອງ ແລະ ຕິດຕາມໂພຊະນາການ.",
+    },
     tech: ["React Native", "Expo", "SQLite", "Victory Native"],
     image: "/images/project6.png",
     demo: "https://demo-fittrack.com",

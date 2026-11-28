@@ -25,7 +25,7 @@ export function FieldLabel({
   return (
     <label
       htmlFor={htmlFor}
-      className="block text-sm font-medium text-fg"
+      className="block text-base font-medium text-fg"
     >
       {children}
       {required && (
@@ -39,7 +39,7 @@ export function FieldLabel({
 
 export function FieldError({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <p id={id} role="alert" className="text-sm text-danger">
+    <p id={id} role="alert" className="text-base text-danger">
       {children}
     </p>
   );
@@ -47,10 +47,10 @@ export function FieldError({ id, children }: { id: string; children: ReactNode }
 
 const controlClass = (invalid?: boolean) =>
   cn(
-    "w-full rounded-xl border bg-surface px-4 py-3 text-fg placeholder:text-fg-subtle outline-none transition-colors duration-200 focus:ring-2 focus:ring-primary-400/25",
+    "w-full rounded-lg border bg-surface px-4 py-3 text-fg placeholder:text-muted outline-none transition-colors duration-200 focus:ring-2 focus:ring-accent/20",
     invalid
       ? "border-danger focus:border-danger"
-      : "border-border focus:border-primary-400"
+      : "border-line-strong focus:border-accent"
   );
 
 export function Input({
