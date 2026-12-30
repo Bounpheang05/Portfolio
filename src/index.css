@@ -230,6 +230,20 @@
   animation: grid-drift 24s linear infinite;
 }
 
+/* Node network: full strength only in the page margins. Over the centre
+   column, where all the text sits, it fades to a faint trace. On phones the
+   whole screen is text column, so it stays faint everywhere. */
+.tech-network {
+  --text-col: 34rem; /* half the content width (max-w-5xl) plus a little air */
+  mask-image: linear-gradient(
+    to right,
+    #000 0,
+    rgb(0 0 0 / 0.16) max(0px, calc(50% - var(--text-col))),
+    rgb(0 0 0 / 0.16) min(100%, calc(50% + var(--text-col))),
+    #000 100%
+  );
+}
+
 @keyframes grid-drift {
   to {
     transform: translate3d(56px, 56px, 0);

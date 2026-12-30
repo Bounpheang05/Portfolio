@@ -1,74 +1,41 @@
-import { FaCss3Alt, FaGitAlt, FaHtml5, FaNodeJs, FaReact } from "react-icons/fa";
-import { IoLogoJavascript } from "react-icons/io";
-import { RiTailwindCssFill } from "react-icons/ri";
-import { SiTypescript } from "react-icons/si";
-import type { Skill } from "../types/skillData";
+import {
+  HiOutlineCodeBracket,
+  HiOutlineDevicePhoneMobile,
+  HiOutlinePrinter,
+  HiOutlineServerStack,
+  HiOutlineWrenchScrewdriver,
+} from "react-icons/hi2";
+import type { SkillGroup } from "../types/skillData";
 
-export const Skills: Skill[] = [
+export const skillGroups: SkillGroup[] = [
   {
-    id: 1,
-    Icon: FaReact,
-    name: "React",
-    text: {
-      en: "Hooks, context and modern state management",
-      lo: "Hooks, context ແລະ ການຈັດການ state ແບບທັນສະໄໝ",
-    },
+    id: "web",
+    Icon: HiOutlineCodeBracket,
+    title: { en: "Web", lo: "ເວັບ" },
+    items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Zustand", "Vite"],
   },
   {
-    id: 2,
-    Icon: SiTypescript,
-    name: "TypeScript",
-    text: {
-      en: "Type-safe code for apps that scale",
-      lo: "ຂຽນໂຄດແບບ type-safe ສຳລັບແອັບທີ່ຂະຫຍາຍໄດ້",
-    },
+    id: "backend",
+    Icon: HiOutlineServerStack,
+    title: { en: "Backend", lo: "Backend" },
+    items: ["Node.js", "Express", "MongoDB", "REST APIs"],
   },
   {
-    id: 3,
-    Icon: IoLogoJavascript,
-    name: "JavaScript",
-    text: { en: "Interaction and browser APIs", lo: "ການໂຕ້ຕອບ ແລະ browser API" },
+    id: "mobile",
+    Icon: HiOutlineDevicePhoneMobile,
+    title: { en: "Mobile", lo: "ແອັບມືຖື" },
+    items: ["Flutter", "Riverpod"],
   },
   {
-    id: 4,
-    Icon: RiTailwindCssFill,
-    name: "Tailwind CSS",
-    text: {
-      en: "Utility-first styling and design systems",
-      lo: "ການຈັດສະໄຕລ໌ແບບ utility-first ແລະ design system",
-    },
+    id: "desktop",
+    Icon: HiOutlinePrinter,
+    title: { en: "Desktop and printing", lo: "ແອັບເດັສທັອບ ແລະ ການພິມ" },
+    items: ["Electron", { en: "ESC/POS thermal printers", lo: "ເຄື່ອງພິມຄວາມຮ້ອນ ESC/POS" }],
   },
   {
-    id: 5,
-    Icon: FaHtml5,
-    name: "HTML",
-    text: {
-      en: "Semantic, accessible structure",
-      lo: "ໂຄງສ້າງທີ່ມີຄວາມໝາຍ ແລະ ເຂົ້າເຖິງໄດ້",
-    },
-  },
-  {
-    id: 6,
-    Icon: FaCss3Alt,
-    name: "CSS",
-    text: {
-      en: "Layout, responsive design and motion",
-      lo: "Layout, responsive design ແລະ animation",
-    },
-  },
-  {
-    id: 7,
-    Icon: FaNodeJs,
-    name: "Node.js",
-    text: { en: "APIs and backend services", lo: "API ແລະ ລະບົບ backend" },
-  },
-  {
-    id: 8,
-    Icon: FaGitAlt,
-    name: "Git",
-    text: {
-      en: "Version control and team workflows",
-      lo: "ຄວບຄຸມເວີຊັນ ແລະ ການເຮັດວຽກເປັນທີມ",
-    },
+    id: "tools",
+    Icon: HiOutlineWrenchScrewdriver,
+    title: { en: "Testing and tools", lo: "ການທົດສອບ ແລະ ເຄື່ອງມື" },
+    items: ["Vitest", "Git", "GitHub"],
   },
 ];

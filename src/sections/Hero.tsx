@@ -1,4 +1,6 @@
+import { HiOutlineArrowDownTray } from "react-icons/hi2";
 import portrait from "../assets/portrait.webp";
+import { CV_FILE } from "../data/profile";
 import { Container } from "../components/ui/Container";
 import { Button } from "../components/ui/Button";
 import { Reveal } from "../components/ui/Reveal";
@@ -52,20 +54,35 @@ export default function Hero() {
 
           <h1
             id="hero-heading"
-            className="mt-8 max-w-[30ch] text-lead leading-heading font-medium tracking-heading text-fg lg:col-start-1"
+            className="mt-8 text-lead leading-heading font-semibold tracking-heading text-fg lg:col-start-1"
           >
-            <Phrases text={t.hero.intro} />
+            <span className="block">{t.hero.name}</span>
+            <span className="mt-1 block font-medium text-muted">
+              <Phrases text={t.hero.role} />
+            </span>
           </h1>
 
-          <p className="mt-6 max-w-[60ch] text-lg text-muted lg:col-start-1">
-            <Phrases text={t.hero.mission} />
+          <p className="mt-6 max-w-[52ch] text-lg text-muted lg:col-start-1">
+            <Phrases text={t.hero.summary} />
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 lg:col-start-1">
             <Button as="a" href="#contact" size="lg">
               {t.hero.cta}
             </Button>
-            <a href="#work" className="link text-lg font-medium text-fg">
+            {CV_FILE && (
+              <Button
+                as="a"
+                href={`${import.meta.env.BASE_URL}${CV_FILE}`}
+                download
+                variant="outline"
+                size="lg"
+              >
+                <HiOutlineArrowDownTray className="h-5 w-5" aria-hidden="true" />
+                {t.hero.downloadCv}
+              </Button>
+            )}
+            <a href="#projects" className="link text-lg font-medium text-fg">
               {t.hero.seeWork}
             </a>
             <span className="flex items-center gap-2 text-base text-muted">

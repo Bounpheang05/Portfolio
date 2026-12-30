@@ -1,8 +1,15 @@
 import { useState, type FormEvent } from "react";
-import { HiCheckCircle } from "react-icons/hi2";
-import { FaGithub } from "react-icons/fa";
+import { HiCheckCircle, HiExclamationCircle, HiOutlineClipboardDocument } from "react-icons/hi2";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiWhatsapp } from "react-icons/si";
 import { Section } from "../components/ui/Section";
+import {
+  EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_NUMBER,
+} from "../data/profile";
 import { useLanguage } from "../i18n/context";
 import { Phrases } from "../i18n/Phrases";
 import type { ContactErrorKey } from "../i18n/strings";
@@ -15,15 +22,18 @@ import {
   Textarea,
 } from "../components/ui/Field";
 
-const EMAIL_TO = "bounpheang088@gmail.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Errors = { name?: ContactErrorKey; email?: ContactErrorKey; message?: ContactErrorKey };
-type Status = "idle" | "submitting" | "success";
+/** What the last action did. The form text is never cleared, so nothing is lost. */
+type Status = "idle" | "email" | "whatsapp" | "copied" | "copyFailed";
 
 const channels = [
-  { label: "GitHub", value: "@Bounpheang05", href: "https://github.com/Bounpheang05", Icon: FaGithub },
-  { label: "WhatsApp", value: "+856 20 9294 2017", href: "https://wa.me/8562092942017", Icon: SiWhatsapp },
+  { label: "GitHub", value: "@Bounpheang05", href: GITHUB_URL, Icon: FaGithub },
+  { label: "WhatsApp", value: WHATSAPP_DISPLAY, href: `https://wa.me/${WHATSAPP_NUMBER}`, Icon: SiWhatsapp },
+  ...(LINKEDIN_URL
+    ? [{ label: "LinkedIn", value: "LinkedIn", href: LINKEDIN_URL, Icon: FaLinkedin }]
+    : []),
 ];
 
 const validate = (v: { name: string; email: string; message: string }): Errors => {
@@ -54,26 +64,57 @@ export default function Contact() {
   const onBlur = (field: keyof typeof values) => () =>
     setErrors((p) => ({ ...p, [field]: validate(values)[field] }));
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  /** Validates; on failure shows errors and focuses the first bad field. */
+  const check = () => {
     const next = validate(values);
     setErrors(next);
-
-    if (Object.keys(next).length > 0) {
-      setSubmitFailed(true);
-      document.getElementById(Object.keys(next)[0])?.focus();
-      return;
+    const bad = Object.keys(next);
+    setSubmitFailed(bad.length > 0);
+    if (bad.length > 0) {
+      setStatus("idle");
+      document.getElementById(bad[0])?.focus();
+      return false;
     }
+    return true;
+  };
 
-    setSubmitFailed(false);
-    setStatus("submitting");
-    const subject = encodeURIComponent(`Portfolio enquiry from ${values.name}`);
-    const body = encodeURIComponent(
-      `${values.message}\n\n— ${values.name} (${values.email})`
+  const fullText = () =>
+    `${values.message.trim()}\n\n— ${values.name.trim()} (${values.email.trim()})`;
+
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!check()) return;
+    const subject = encodeURIComponent(c.subject(values.name.trim()));
+    const body = encodeURIComponent(fullText());
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+    setStatus("email");
+  };
+
+  const onWhatsApp = () => {
+    if (!check()) return;
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(fullText())}`,
+      "_blank",
+      "noopener,noreferrer"
     );
-    window.location.href = `mailto:${EMAIL_TO}?subject=${subject}&body=${body}`;
-    setStatus("success");
-    setValues({ name: "", email: "", message: "" });
+    setStatus("whatsapp");
+  };
+
+  const onCopy = async () => {
+    if (!check()) return;
+    try {
+      await navigator.clipboard.writeText(fullText());
+      setStatus("copied");
+    } catch {
+      setStatus("copyFailed");
+    }
+  };
+
+  const statusText: Record<Exclude<Status, "idle">, string> = {
+    email: c.emailOpened,
+    whatsapp: c.whatsappOpened,
+    copied: c.copied,
+    copyFailed: c.copyFailed,
   };
 
   return (
@@ -86,10 +127,10 @@ export default function Contact() {
         <div>
           <p className="text-lg text-muted"><Phrases text={c.emailNote} /></p>
           <a
-            href={`mailto:${EMAIL_TO}`}
-            className="link mt-3 inline-block text-h3 leading-heading font-semibold break-all text-fg"
+            href={`mailto:${EMAIL}`}
+            className="link mt-3 inline-block text-lg font-semibold whitespace-nowrap text-fg sm:text-xl"
           >
-            {EMAIL_TO}
+            {EMAIL}
           </a>
 
           <dl className="mt-10">
@@ -119,6 +160,9 @@ export default function Contact() {
 
         <form noValidate onSubmit={onSubmit} aria-label={c.formLabel}>
           <div className="space-y-5">
+            <p className="text-base text-muted">
+              <Phrases text={c.formNote} />
+            </p>
             <Field>
               <FieldLabel htmlFor="name" required>
                 {c.name}
@@ -180,22 +224,48 @@ export default function Contact() {
               )}
             </Field>
 
-            <Button type="submit" size="lg" disabled={status === "submitting"} className="w-full sm:w-auto">
-              {status === "submitting" ? c.sending : c.send}
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              <Button type="submit" size="lg" className="w-full sm:w-auto">
+                {c.sendEmail}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                onClick={onWhatsApp}
+                className="w-full sm:w-auto"
+              >
+                <SiWhatsapp className="h-5 w-5" aria-hidden="true" />
+                {c.sendWhatsApp}
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="lg"
+                onClick={onCopy}
+                className="w-full px-4 sm:w-auto"
+              >
+                <HiOutlineClipboardDocument className="h-5 w-5" aria-hidden="true" />
+                {c.copy}
+              </Button>
+            </div>
 
             <p aria-live="polite" className="min-h-6 text-base">
-              {status === "success" && (
-                <span className="inline-flex items-center gap-1.5 text-success">
-                  <HiCheckCircle className="h-5 w-5" aria-hidden="true" />
-                  {c.success}
+              {submitFailed && Object.keys(errors).length > 0 ? (
+                <span className="text-danger">{c.fixFields}</span>
+              ) : status === "copyFailed" ? (
+                <span className="inline-flex items-start gap-1.5 text-danger">
+                  <HiExclamationCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                  {statusText[status]}
                 </span>
-              )}
-              {submitFailed && Object.keys(errors).length > 0 && (
-                <span className="text-danger">
-                  {c.fixFields}
+              ) : status !== "idle" ? (
+                <span className="inline-flex items-start gap-1.5 text-success">
+                  <HiCheckCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span>
+                    <Phrases text={statusText[status]} />
+                  </span>
                 </span>
-              )}
+              ) : null}
             </p>
           </div>
         </form>

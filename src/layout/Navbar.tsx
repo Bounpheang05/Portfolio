@@ -8,7 +8,7 @@ import { useLanguage } from "../i18n/context";
 import type { Lang } from "../i18n/strings";
 import { useTheme } from "../theme/useTheme";
 
-const SECTION_IDS = ["hero", "about", "services", "work", "contact"];
+const SECTION_IDS = ["hero", "experience", "projects", "skills", "services", "about", "contact"];
 
 const LANGS: { code: Lang; label: string }[] = [
   { code: "lo", label: "ລາວ" },
@@ -26,9 +26,11 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const links = [
-    { id: "about", label: t.nav.about },
+    { id: "experience", label: t.nav.experience },
+    { id: "projects", label: t.nav.projects },
+    { id: "skills", label: t.nav.skills },
     { id: "services", label: t.nav.services },
-    { id: "work", label: t.nav.work },
+    { id: "about", label: t.nav.about },
     { id: "contact", label: t.nav.contact },
   ];
 
@@ -80,14 +82,14 @@ export default function Navbar() {
           <span className="hidden sm:inline">Bounpheang</span>
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center lg:flex">
           {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
                 aria-current={active === l.id ? "location" : undefined}
                 className={cn(
-                  "inline-flex h-11 items-center px-3 text-base font-medium transition-colors",
+                  "inline-flex h-11 items-center px-2.5 text-base font-medium whitespace-nowrap transition-colors xl:px-3",
                   active === l.id ? "text-accent" : "text-muted hover:text-fg"
                 )}
               >
@@ -97,7 +99,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2 md:ml-3 md:border-l md:border-line md:pl-5">
+        <div className="flex items-center gap-2 lg:ml-2 lg:border-l lg:border-line lg:pl-4">
           <div
             role="group"
             aria-label={t.nav.language}
@@ -140,7 +142,7 @@ export default function Navbar() {
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className={cn(iconButton, "md:hidden")}
+            className={cn(iconButton, "lg:hidden")}
           >
             {open ? (
               <HiXMark className="h-6 w-6" aria-hidden="true" />
@@ -151,7 +153,7 @@ export default function Navbar() {
         </div>
       </nav>
 
-      <div id="mobile-nav" hidden={!open} className="border-t border-line md:hidden">
+      <div id="mobile-nav" hidden={!open} className="border-t border-line lg:hidden">
         <ul className="mx-auto flex max-w-5xl flex-col px-5 py-3 sm:px-8">
           {links.map((l) => (
             <li key={l.id}>

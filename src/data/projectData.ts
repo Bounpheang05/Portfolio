@@ -1,81 +1,57 @@
 import type { Project } from "../types/projectData";
+
+/** Features built at LaiLao AppZap. Company code, so no demo or source links. */
 export const projects: Project[] = [
   {
-    id: 1,
-    title: "E-commerce Dashboard",
-    tag: { en: "Web App", lo: "ເວັບແອັບ" },
-    desc: {
-      en: "Admin dashboard for managing products, orders, and customers with real-time analytics.",
-      lo: "ແດຊບອດສຳລັບຈັດການສິນຄ້າ, ຄຳສັ່ງຊື້ ແລະ ລູກຄ້າ ພ້ອມການວິເຄາະຂໍ້ມູນແບບ real-time.",
+    id: "warehouse",
+    title: { en: "Central Warehouse", lo: "ສາງສິນຄ້າກາງ" },
+    problem: {
+      en: "Restaurants with several branches need to know where their stock is, and move it to each branch without losing track.",
+      lo: "ຮ້ານອາຫານທີ່ມີຫຼາຍສາຂາ ຕ້ອງຮູ້ວ່າສິນຄ້າຢູ່ໃສ ແລະ ສົ່ງສິນຄ້າໄປແຕ່ລະສາຂາ ໂດຍບໍ່ໃຫ້ຂໍ້ມູນຜິດພາດ.",
     },
-    tech: ["React", "Tailwind", "Chart.js", "Node.js"],
-    image: "/images/project1.png",
-    demo: "https://demo-ecommerce-dashboard.com",
-    github: "https://github.com/username/ecommerce-dashboard",
+    did: {
+      en: "Helped build stock tracking from the warehouse to each branch: receiving, requests, picking, confirming and returns. Stock that expires first is used first.",
+      lo: "ຮ່ວມພັດທະນາການຕິດຕາມສິນຄ້າ ຈາກສາງໄປຫາແຕ່ລະສາຂາ: ຮັບສິນຄ້າ, ຂໍເບີກ, ຈັດສິນຄ້າ, ຢືນຢັນ ແລະ ສົ່ງຄືນ. ສິນຄ້າທີ່ໝົດອາຍຸກ່ອນ ຈະຖືກໃຊ້ກ່ອນ.",
+    },
+    tech: ["React", "Node.js", "MongoDB"],
   },
   {
-    id: 2,
-    title: "AI Chat Assistant",
-    tag: { en: "AI / ML", lo: "AI / ML" },
-    desc: {
-      en: "Conversational AI app with context memory, markdown rendering, and multi-model support.",
-      lo: "ແອັບແຊັດ AI ທີ່ຈື່ບໍລິບົດການສົນທະນາ, ສະແດງຜົນ markdown ແລະ ຮອງຮັບຫຼາຍໂມເດລ.",
+    id: "buffet",
+    title: { en: "Buffet Mode", lo: "ໂໝດບຸບເຟ່" },
+    problem: {
+      en: "Buffet tables have a time limit, and staff need to see at a glance how much time each table has left.",
+      lo: "ບຸບເຟ່ມີກຳນົດເວລາ ແລະ ພະນັກງານຕ້ອງເຫັນໄດ້ທັນທີ ວ່າແຕ່ລະໂຕະເຫຼືອເວລາເທົ່າໃດ.",
     },
-    tech: ["Next.js", "TypeScript", "OpenAI API", "Prisma"],
-    image: "/images/project2.png",
-    demo: "https://demo-ai-chat.com",
-    github: "https://github.com/username/ai-chat-assistant",
+    did: {
+      en: "Helped build buffet packages with a time limit, QR ordering, a live countdown on each table and buffet bill printing.",
+      lo: "ຮ່ວມພັດທະນາແພັກເກດບຸບເຟ່ ທີ່ມີກຳນົດເວລາ, ການສັ່ງອາຫານຜ່ານ QR, ການນັບຖອຍຫຼັງ ຢູ່ແຕ່ລະໂຕະ ແລະ ການພິມບິນບຸບເຟ່.",
+    },
+    tech: ["React", "Node.js", "MongoDB", "Electron"],
   },
   {
-    id: 3,
-    title: "Task Flow",
-    tag: { en: "Productivity", lo: "ເພີ່ມປະສິດທິພາບການເຮັດວຽກ" },
-    desc: {
-      en: "Kanban-style project manager with drag-and-drop, team collaboration, and deadline tracking.",
-      lo: "ລະບົບຈັດການໂປຣເຈັກແບບ Kanban ລາກ-ວາງໄດ້, ເຮັດວຽກຮ່ວມກັນເປັນທີມ ແລະ ຕິດຕາມກຳນົດສົ່ງ.",
+    id: "split-bill",
+    title: { en: "Split Bill", lo: "ແຍກບິນ" },
+    problem: {
+      en: "Groups often want to pay separately, by amount or by what each person ate.",
+      lo: "ລູກຄ້າທີ່ມາເປັນກຸ່ມ ມັກຢາກຈ່າຍແຍກກັນ ຕາມຈຳນວນເງິນ ຫຼື ຕາມອາຫານທີ່ແຕ່ລະຄົນກິນ.",
     },
-    tech: ["Vue.js", "Pinia", "Firebase", "SCSS"],
-    image: "/images/project3.png",
-    demo: "https://demo-taskflow.com",
-    github: "https://github.com/username/task-flow",
+    did: {
+      en: "Helped build bill splitting by amount or by dishes, with partial payment and a separate receipt for each part.",
+      lo: "ຮ່ວມພັດທະນາການແຍກບິນ ຕາມຈຳນວນເງິນ ຫຼື ຕາມລາຍການອາຫານ ພ້ອມການຈ່າຍບາງສ່ວນ ແລະ ໃບບິນແຍກກັນ.",
+    },
+    tech: ["React", "Node.js", "MongoDB", "Electron"],
   },
   {
-    id: 4,
-    title: "Crypto Tracker",
-    tag: { en: "Finance", lo: "ການເງິນ" },
-    desc: {
-      en: "Real-time cryptocurrency portfolio tracker with price alerts and historical chart analysis.",
-      lo: "ຕິດຕາມພອດຄຣິບໂຕແບບ real-time ພ້ອມແຈ້ງເຕືອນລາຄາ ແລະ ກຣາຟປະຫວັດລາຄາ.",
+    id: "shift-report",
+    title: { en: "Shift Report", lo: "ລາຍງານປິດກະ" },
+    problem: {
+      en: "At the end of a shift, managers need a clear summary of sales and cash.",
+      lo: "ເມື່ອປິດກະ, ຜູ້ຈັດການຕ້ອງການສະຫຼຸບຍອດຂາຍ ແລະ ເງິນສົດ ທີ່ຊັດເຈນ.",
     },
-    tech: ["React", "Redux", "CoinGecko API", "Recharts"],
-    image: "/images/project4.png",
-    demo: "https://demo-crypto-tracker.com",
-    github: "https://github.com/username/crypto-tracker",
-  },
-  {
-    id: 5,
-    title: "DevBlog CMS",
-    tag: { en: "Full Stack", lo: "Full Stack" },
-    desc: {
-      en: "Headless CMS for developers with MDX support, syntax highlighting, and SEO optimization.",
-      lo: "Headless CMS ສຳລັບນັກພັດທະນາ ຮອງຮັບ MDX, syntax highlighting ແລະ SEO.",
+    did: {
+      en: "Helped build a report that shows profit, cash difference, items sold and average spend per bill and per guest, with a printed summary.",
+      lo: "ຮ່ວມພັດທະນາລາຍງານ ທີ່ສະແດງກຳໄລ, ສ່ວນຕ່າງເງິນສົດ, ສິນຄ້າທີ່ຂາຍໄດ້ ແລະ ຍອດໃຊ້ຈ່າຍສະເລ່ຍ ຕໍ່ບິນ ແລະ ຕໍ່ລູກຄ້າ ພ້ອມພິມໃບສະຫຼຸບ.",
     },
-    tech: ["Next.js", "MDX", "PostgreSQL", "Vercel"],
-    image: "/images/project5.png",
-    demo: "https://demo-devblog.com",
-    github: "https://github.com/username/devblog-cms",
-  },
-  {
-    id: 6,
-    title: "FitTrack Mobile",
-    tag: { en: "Mobile App", lo: "ແອັບມືຖື" },
-    desc: {
-      en: "Workout logging app with progress charts, custom routines, and nutrition macro tracking.",
-      lo: "ແອັບບັນທຶກການອອກກຳລັງກາຍ ພ້ອມກຣາຟຄວາມຄືບໜ້າ, ຕາຕະລາງຝຶກແບບກຳນົດເອງ ແລະ ຕິດຕາມໂພຊະນາການ.",
-    },
-    tech: ["React Native", "Expo", "SQLite", "Victory Native"],
-    image: "/images/project6.png",
-    demo: "https://demo-fittrack.com",
-    github: "https://github.com/username/fittrack-mobile",
+    tech: ["React", "Node.js", "MongoDB"],
   },
 ];

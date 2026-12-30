@@ -20,8 +20,9 @@ function hexToRgb(hex: string) {
 
 /**
  * Fixed full-screen drifting grid + network of nodes linked by faint lines,
- * tinted with the theme accent. Pauses in hidden tabs; draws one still
- * frame under prefers-reduced-motion.
+ * tinted with the theme accent. `.tech-network` fades it behind the text
+ * column. Pauses in hidden tabs; draws one still frame under
+ * prefers-reduced-motion (and the grid stops via the CSS reduced-motion block).
  */
 export default function TechBackground() {
   const ref = useRef<HTMLCanvasElement | null>(null);
@@ -188,7 +189,7 @@ export default function TechBackground() {
       <canvas
         ref={ref}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 h-full w-full"
+        className="tech-network pointer-events-none fixed inset-0 -z-10 h-full w-full"
       />
     </>
   );
